@@ -51,6 +51,22 @@ namespace Microsoft.PowerToys.Settings.UI.Library
                     "Activation_Shortcut"),
             };
 
+            if (Properties.IndependentDesktopEnabled)
+            {
+                if (!Properties.IndependentDesktopTakeOver)
+                {
+                    hotkeyAccessors.Add(new HotkeyAccessor(
+                        () => Properties.IndependentDesktopShortcut,
+                        value => Properties.IndependentDesktopShortcut = value,
+                        "PowerDisplay_IndependentDesktopShortcut"));
+                }
+
+                hotkeyAccessors.Add(new HotkeyAccessor(
+                    () => Properties.GlobalDesktopShortcut,
+                    value => Properties.GlobalDesktopShortcut = value,
+                    "PowerDisplay_GlobalDesktopShortcut"));
+            }
+
             return hotkeyAccessors.ToArray();
         }
     }

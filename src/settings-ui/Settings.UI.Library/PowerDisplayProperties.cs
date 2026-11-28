@@ -39,12 +39,43 @@ namespace Microsoft.PowerToys.Settings.UI.Library
         }
 
         private HotkeySettings _activationShortcut;
+        private HotkeySettings _independentDesktopShortcut;
+        private HotkeySettings _globalDesktopShortcut;
 
         [JsonPropertyName("activation_shortcut")]
         public HotkeySettings ActivationShortcut
         {
             get => _activationShortcut ?? DefaultActivationShortcut;
             set => _activationShortcut = value;
+        }
+
+        [JsonPropertyName("independent_desktop_enabled")]
+        public bool IndependentDesktopEnabled { get; set; }
+
+        [JsonPropertyName("independent_desktop_take_over_win_d")]
+        public bool IndependentDesktopTakeOver { get; set; }
+
+        [JsonPropertyName("independent_desktop_use_cursor")]
+        public bool IndependentDesktopUseCursor { get; set; }
+
+        [JsonPropertyName("independent_desktop_restore")]
+        public bool IndependentDesktopRestore { get; set; } = true;
+
+        [JsonPropertyName("independent_desktop_exclusions")]
+        public string IndependentDesktopExclusions { get; set; } = string.Empty;
+
+        [JsonPropertyName("independent_desktop_shortcut")]
+        public HotkeySettings IndependentDesktopShortcut
+        {
+            get => _independentDesktopShortcut ??= new HotkeySettings(true, false, true, false, 0x44);
+            set => _independentDesktopShortcut = value;
+        }
+
+        [JsonPropertyName("global_desktop_shortcut")]
+        public HotkeySettings GlobalDesktopShortcut
+        {
+            get => _globalDesktopShortcut ??= new HotkeySettings(true, false, false, true, 0x44);
+            set => _globalDesktopShortcut = value;
         }
 
         /// <summary>

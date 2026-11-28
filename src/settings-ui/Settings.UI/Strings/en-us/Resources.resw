@@ -6998,4 +6998,46 @@ Text uses the current drawing color.</value>
   <data name="MouseWithoutBorders_PairingUpdateFailed.Message" xml:space="preserve">
     <value>Pairing could not be loaded or updated. Try again.</value>
   </data>
+  <data name="PowerDisplay_IndependentDesktopGroup.Header" xml:space="preserve">
+    <value>Show desktop per display</value>
+  </data>
+  <data name="PowerDisplay_IndependentDesktopEnabled.Header" xml:space="preserve">
+    <value>Show desktop on one display</value>
+  </data>
+  <data name="PowerDisplay_IndependentDesktopEnabled.Description" xml:space="preserve">
+    <value>Minimize app windows only on the selected display.</value>
+  </data>
+  <data name="PowerDisplay_IndependentDesktopTakeOver.Header" xml:space="preserve">
+    <value>Use Windows + D for one display</value>
+  </data>
+  <data name="PowerDisplay_IndependentDesktopTakeOver.Description" xml:space="preserve">
+    <value>Turn this on to make Windows + D work on a single display.</value>
+  </data>
+  <data name="PowerDisplay_IndependentDesktopShortcut.Header" xml:space="preserve">
+    <value>Show desktop on one display shortcut</value>
+  </data>
+  <data name="PowerDisplay_GlobalDesktopShortcut.Header" xml:space="preserve">
+    <value>Show desktop on all displays shortcut</value>
+  </data>
+  <data name="PowerDisplay_IndependentDesktopUseCursor.Header" xml:space="preserve">
+    <value>Select the display under the pointer</value>
+  </data>
+  <data name="PowerDisplay_IndependentDesktopUseCursor.Description" xml:space="preserve">
+    <value>When off, use the focused app to select a display.</value>
+  </data>
+  <data name="PowerDisplay_IndependentDesktopRestore.Header" xml:space="preserve">
+    <value>Press the shortcut again to restore windows</value>
+  </data>
+  <data name="PowerDisplay_IndependentDesktopExclusions.Header" xml:space="preserve">
+    <value>Excluded apps</value>
+  </data>
+  <data name="PowerDisplay_IndependentDesktopExclusions.Description" xml:space="preserve">
+    <value>Separate executable names with semicolons.</value>
+  </data>
+  <data name="PowerDisplay_IndependentDesktopExclusionsInput.PlaceholderText" xml:space="preserve">
+    <value>Example: vlc.exe; mpc-hc64.exe</value>
+  </data>
+  <data name="PowerDisplay_IndependentDesktopExclusionsInput.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve">
+    <value>Excluded apps</value>
+  </data>
 </root>

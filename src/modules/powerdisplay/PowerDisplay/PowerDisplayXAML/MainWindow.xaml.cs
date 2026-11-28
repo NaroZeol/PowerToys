@@ -16,6 +16,7 @@ using PowerDisplay.Common.Models;
 using PowerDisplay.Configuration;
 using PowerDisplay.Helpers;
 using PowerDisplay.Models;
+using PowerDisplay.Services;
 using PowerDisplay.ViewModels;
 using Windows.Graphics;
 using Windows.System;
@@ -35,6 +36,7 @@ namespace PowerDisplay
         private readonly SettingsUtils _settingsUtils = SettingsUtils.Default;
         private MainViewModel? _viewModel;
         private HotkeyService? _hotkeyService;
+        private DesktopHotkeyService? _desktopHotkeys;
         private WindowMessageHook? _messageHook;
         private bool _displayModeRefreshPending;
 
@@ -74,6 +76,8 @@ namespace PowerDisplay
                 var hwnd = this.GetWindowHandle();
                 _hotkeyService = new HotkeyService(_settingsUtils, ToggleWindow);
                 _hotkeyService.Initialize(hwnd);
+                _desktopHotkeys = new DesktopHotkeyService(hwnd);
+                ReloadPerMonitorSettings();
 
                 // 6. Subclass WndProc to route WM_HOTKEY messages into HotkeyService
                 //    and to observe WM_DISPLAYCHANGE (resolution / refresh-rate changes).
@@ -82,6 +86,7 @@ namespace PowerDisplay
                 {
                     if (uMsg == WmDisplayChange)
                     {
+                        _desktopHotkeys?.OnDisplayChange();
                         // WM_DISPLAYCHANGE can arrive re-entrantly while our own
                         // ChangeDisplaySettingsEx call is still inside the ComboBox
                         // selection handler, so defer the re-read until that unwinds.
@@ -98,7 +103,8 @@ namespace PowerDisplay
                         return false;
                     }
 
-                    return _hotkeyService?.HandleMessage(uMsg, wParam) == true;
+                    return _hotkeyService?.HandleMessage(uMsg, wParam) == true
+                        || _desktopHotkeys?.HandleMessage(uMsg, wParam) == true;
                 });
                 Logger.LogTrace("MainWindow constructor: HotkeyService initialized");
 
@@ -565,6 +571,7 @@ namespace PowerDisplay
             _cliServerCts?.Cancel();
             _cliServerCts?.Dispose();
             _cliServerCts = null;
+            _desktopHotkeys?.Dispose();
             _hotkeyService?.Dispose();
             _messageHook?.Dispose();
             _viewModel?.Dispose();
@@ -577,6 +584,13 @@ namespace PowerDisplay
         public void ReloadHotkeySettings()
         {
             _hotkeyService?.ReloadSettings();
+            ReloadPerMonitorSettings();
+        }
+
+        internal void ReloadPerMonitorSettings()
+        {
+            var settings = _settingsUtils.GetSettingsOrDefault<PowerDisplaySettings>(PowerDisplaySettings.ModuleName);
+            _desktopHotkeys?.ApplySettings(settings.Properties);
         }
     }
 }

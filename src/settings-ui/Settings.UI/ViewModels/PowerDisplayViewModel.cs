@@ -400,7 +400,7 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
         {
             var hotkeysDict = new Dictionary<string, HotkeySettings[]>
             {
-                [ModuleName] = [ActivationShortcut],
+                [ModuleName] = _settings.GetAllHotkeyAccessors().Select(accessor => accessor.Value).ToArray(),
             };
 
             return hotkeysDict;
