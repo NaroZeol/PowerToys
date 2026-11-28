@@ -91,24 +91,21 @@ namespace PowerDisplay.Helpers
                 return;
             }
 
-            _isRegistered = TryRegister(_hwnd, HotkeyId, hotkey);
-        }
-
-        internal static bool TryRegister(nint hwnd, int id, HotkeySettings hotkey)
-        {
+            // Build modifiers using bit flags
             uint modifiers = ModNoRepeat
                 | (hotkey.Win ? ModWin : 0)
                 | (hotkey.Ctrl ? ModControl : 0)
                 | (hotkey.Alt ? ModAlt : 0)
                 | (hotkey.Shift ? ModShift : 0);
 
-            if (RegisterHotKeyNative(hwnd, id, modifiers, (uint)hotkey.Code))
+            if (RegisterHotKeyNative(_hwnd, HotkeyId, modifiers, (uint)hotkey.Code))
             {
-                return true;
+                _isRegistered = true;
             }
-
-            Logger.LogError($"[HotkeyService] Failed to register hotkey: {hotkey}, error={Marshal.GetLastWin32Error()}");
-            return false;
+            else
+            {
+                Logger.LogError($"[HotkeyService] Failed to register hotkey: {hotkey}, error={Marshal.GetLastWin32Error()}");
+            }
         }
 
         private void UnregisterHotkey()
@@ -156,6 +153,6 @@ namespace PowerDisplay.Helpers
 
         [LibraryImport("user32.dll", EntryPoint = "UnregisterHotKey", SetLastError = true)]
         [return: MarshalAs(UnmanagedType.Bool)]
-        internal static partial bool UnregisterHotKeyNative(nint hWnd, int id);
+        private static partial bool UnregisterHotKeyNative(nint hWnd, int id);
     }
 }

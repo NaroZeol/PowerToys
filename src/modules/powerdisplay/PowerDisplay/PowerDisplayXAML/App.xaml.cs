@@ -112,14 +112,13 @@ namespace PowerDisplay
                 Logger.LogInfo("OnLaunched: Registering Windows Events for IPC...");
                 RegisterWindowEvent(Constants.TogglePowerDisplayEvent(), mw => mw.ToggleWindow(), "Toggle");
                 Logger.LogTrace($"OnLaunched: Registered Toggle event: {Constants.TogglePowerDisplayEvent()}");
-                RegisterEvent(Constants.TerminatePowerDisplayEvent(), Shutdown, "Terminate");
+                RegisterEvent(Constants.TerminatePowerDisplayEvent(), () => Environment.Exit(0), "Terminate");
                 Logger.LogTrace($"OnLaunched: Registered Terminate event: {Constants.TerminatePowerDisplayEvent()}");
                 RegisterWindowEvent(
                     Constants.SettingsUpdatedPowerDisplayEvent(),
                     mw =>
                     {
                         mw.ViewModel.ApplySettingsFromUI();
-                        mw.ReloadPerMonitorSettings();
 
                         // Refresh tray icon based on updated settings
                         _trayIconService?.SetupTrayIcon();
@@ -152,7 +151,6 @@ namespace PowerDisplay
                 }
 
                 // Monitor Runner process (backup exit mechanism)
-                var dispatcher = DispatcherQueue.GetForCurrentThread();
                 if (_powerToysRunnerPid > 0)
                 {
                     Logger.LogInfo($"OnLaunched: PowerDisplay started from PowerToys Runner. Runner pid={_powerToysRunnerPid}");
@@ -160,7 +158,7 @@ namespace PowerDisplay
                     RunnerHelper.WaitForPowerToysRunner(_powerToysRunnerPid, () =>
                     {
                         Logger.LogInfo("OnLaunched: PowerToys Runner exited. Exiting PowerDisplay");
-                        dispatcher.TryEnqueue(Shutdown);
+                        Environment.Exit(0);
                     });
                 }
                 else

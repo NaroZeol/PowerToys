@@ -127,33 +127,6 @@
                             </tkcontrols:SettingsExpander>
                         </controls:SettingsGroup>
 
-                        <controls:SettingsGroup x:Uid="PowerDisplay_IndependentDesktopGroup" IsEnabled="{x:Bind ViewModel.IsEnabled, Mode=OneWay}">
-                            <tkcontrols:SettingsCard x:Uid="PowerDisplay_IndependentDesktopEnabled">
-                                <ToggleSwitch IsOn="{x:Bind ViewModel.IndependentDesktopEnabled, Mode=TwoWay}" />
-                            </tkcontrols:SettingsCard>
-                            <tkcontrols:SettingsCard x:Uid="PowerDisplay_IndependentDesktopTakeOver" IsEnabled="{x:Bind ViewModel.IndependentDesktopEnabled, Mode=OneWay}">
-                                <ToggleSwitch IsOn="{x:Bind ViewModel.IndependentDesktopTakeOver, Mode=TwoWay}" />
-                            </tkcontrols:SettingsCard>
-                            <tkcontrols:SettingsCard x:Uid="PowerDisplay_IndependentDesktopShortcut" IsEnabled="{x:Bind ViewModel.CanEditIndependentDesktopShortcut, Mode=OneWay}">
-                                <controls:ShortcutControl HotkeySettings="{x:Bind ViewModel.IndependentDesktopShortcut, Mode=TwoWay}" />
-                            </tkcontrols:SettingsCard>
-                            <tkcontrols:SettingsCard x:Uid="PowerDisplay_GlobalDesktopShortcut" IsEnabled="{x:Bind ViewModel.IndependentDesktopEnabled, Mode=OneWay}">
-                                <controls:ShortcutControl HotkeySettings="{x:Bind ViewModel.GlobalDesktopShortcut, Mode=TwoWay}" />
-                            </tkcontrols:SettingsCard>
-                            <tkcontrols:SettingsCard x:Uid="PowerDisplay_IndependentDesktopUseCursor">
-                                <ToggleSwitch IsOn="{x:Bind ViewModel.IndependentDesktopUseCursor, Mode=TwoWay}" />
-                            </tkcontrols:SettingsCard>
-                            <tkcontrols:SettingsCard x:Uid="PowerDisplay_IndependentDesktopRestore">
-                                <ToggleSwitch IsOn="{x:Bind ViewModel.IndependentDesktopRestore, Mode=TwoWay}" />
-                            </tkcontrols:SettingsCard>
-                            <tkcontrols:SettingsCard x:Uid="PowerDisplay_IndependentDesktopExclusions">
-                                <TextBox
-                                    x:Uid="PowerDisplay_IndependentDesktopExclusionsInput"
-                                    MinWidth="220"
-                                    Text="{x:Bind ViewModel.IndependentDesktopExclusions, Mode=TwoWay}" />
-                            </tkcontrols:SettingsCard>
-                        </controls:SettingsGroup>
-
                         <controls:SettingsGroup x:Uid="PowerDisplay_AdvancedSettings" IsEnabled="{x:Bind ViewModel.IsEnabled, Mode=OneWay}">
                             <tkcontrols:SettingsCard x:Uid="PowerDisplay_MaxCompatibilityMode" HeaderIcon="{ui:FontIcon Glyph=&#xE7B5;}">
                                 <ToggleSwitch IsOn="{x:Bind ViewModel.MaxCompatibilityMode, Mode=TwoWay}" />
