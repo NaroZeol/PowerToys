@@ -128,6 +128,9 @@
                         </controls:SettingsGroup>
 
                         <controls:SettingsGroup x:Uid="PowerDisplay_AdvancedSettings" IsEnabled="{x:Bind ViewModel.IsEnabled, Mode=OneWay}">
+                            <tkcontrols:SettingsCard x:Uid="PowerDisplay_ShowDesktopOnFocusedMonitor">
+                                <ToggleSwitch IsOn="{x:Bind ViewModel.ShowDesktopOnFocusedMonitor, Mode=TwoWay}" />
+                            </tkcontrols:SettingsCard>
                             <tkcontrols:SettingsCard x:Uid="PowerDisplay_MaxCompatibilityMode" HeaderIcon="{ui:FontIcon Glyph=&#xE7B5;}">
                                 <ToggleSwitch IsOn="{x:Bind ViewModel.MaxCompatibilityMode, Mode=TwoWay}" />
                             </tkcontrols:SettingsCard>

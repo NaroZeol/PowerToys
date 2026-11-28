@@ -22,6 +22,31 @@ namespace ViewModelTests;
 public class PowerDisplay
 {
     [TestMethod]
+    public void LegacySettings_DefaultToWindowsShowDesktop()
+    {
+        var settings = JsonSerializer.Deserialize(
+            """{"properties":{}}""",
+            SettingsSerializationContext.Default.PowerDisplaySettings);
+
+        Assert.IsFalse(settings.Properties.ShowDesktopOnFocusedMonitor);
+    }
+
+    [TestMethod]
+    public void ShowDesktopOnFocusedMonitor_SavesBeforeSignalingPowerDisplay()
+    {
+        var namedEvents = new List<string>();
+        var operationOrder = new List<string>();
+        using var viewModel = CreateViewModel(out _, out var settingsUtils, out _, namedEvents: namedEvents, operationOrder: operationOrder);
+
+        viewModel.ShowDesktopOnFocusedMonitor = true;
+        viewModel.ShowDesktopOnFocusedMonitor = true;
+
+        Assert.IsTrue(GetSavedSettings(settingsUtils).Properties.ShowDesktopOnFocusedMonitor);
+        Assert.AreEqual(1, namedEvents.Count);
+        Assert.AreEqual("save,ipc,signal", string.Join(',', operationOrder));
+    }
+
+    [TestMethod]
     public void MouseWheelMode_DefaultsToDisabled()
     {
         using var viewModel = CreateViewModel(out _);

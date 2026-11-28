@@ -382,6 +382,21 @@ namespace Microsoft.PowerToys.Settings.UI.ViewModels
             }
         }
 
+        public bool ShowDesktopOnFocusedMonitor
+        {
+            get => _settings.Properties.ShowDesktopOnFocusedMonitor;
+            set
+            {
+                if (SetSettingsProperty(
+                    _settings.Properties.ShowDesktopOnFocusedMonitor,
+                    value,
+                    enabled => _settings.Properties.ShowDesktopOnFocusedMonitor = enabled))
+                {
+                    SignalSettingsUpdated();
+                }
+            }
+        }
+
         public HotkeySettings ActivationShortcut
         {
             get => _settings.Properties.ActivationShortcut;

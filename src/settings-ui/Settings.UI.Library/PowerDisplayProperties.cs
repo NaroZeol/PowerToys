@@ -47,6 +47,9 @@ namespace Microsoft.PowerToys.Settings.UI.Library
             set => _activationShortcut = value;
         }
 
+        [JsonPropertyName("show_desktop_on_focused_monitor")]
+        public bool ShowDesktopOnFocusedMonitor { get; set; }
+
         /// <summary>
         /// Gets or sets delay in seconds before refreshing monitors after display changes (hot-plug).
         /// This allows hardware to stabilize before querying DDC/CI.

@@ -6249,6 +6249,12 @@ The break timer font matches the text font.</value>
   <data name="PowerDisplay_AdvancedSettings.Header" xml:space="preserve">
     <value>Advanced</value>
   </data>
+  <data name="PowerDisplay_ShowDesktopOnFocusedMonitor.Header" xml:space="preserve">
+    <value>Show desktop on the focused display</value>
+  </data>
+  <data name="PowerDisplay_ShowDesktopOnFocusedMonitor.Description" xml:space="preserve">
+    <value>Press Windows + D to minimize windows on the focused display. Press it again to restore them.</value>
+  </data>
   <data name="PowerDisplay_MaxCompatibilityMode.Header" xml:space="preserve">
     <value>Maximum compatibility mode</value>
   </data>
